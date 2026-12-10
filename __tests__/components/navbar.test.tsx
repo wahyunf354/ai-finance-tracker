@@ -21,6 +21,24 @@ jest.mock("@/components/mode-toggle", () => ({
   ),
 }));
 
+jest.mock("sonner", () => ({
+  toast: { success: jest.fn(), error: jest.fn() },
+}));
+
+jest.mock("framer-motion", () => ({
+  AnimatePresence: ({ children }: { children: React.ReactNode }) => (
+    <>{children}</>
+  ),
+  motion: {
+    div: ({
+      children,
+      ...props
+    }: React.PropsWithChildren<Record<string, unknown>>) => (
+      <div {...props}>{children}</div>
+    ),
+  },
+}));
+
 // Mock Next.js Link
 jest.mock("next/link", () => {
   const MockLink = ({
@@ -64,6 +82,21 @@ describe("Navbar Component", () => {
     settings: {
       title: "Settings",
     },
+    history: {
+      add_transaction: "Add Transaction",
+      add_title: "Add Transaction",
+      description: "Description",
+      amount: "Amount",
+      date: "Date",
+      category: "Category",
+      type: "Type",
+      cancel: "Cancel",
+      save: "Save",
+    },
+    common: {
+      expense: "Expense",
+      income: "Income",
+    },
   };
 
   beforeEach(() => {
@@ -84,7 +117,7 @@ describe("Navbar Component", () => {
             name: "Test User",
             email: "test@example.com",
           }),
-      })
+      }),
     ) as jest.Mock;
   });
 
@@ -99,26 +132,26 @@ describe("Navbar Component", () => {
     expect(screen.getByText("Dashboard")).toBeInTheDocument();
     expect(screen.getByText("Dashboard").closest("a")).toHaveAttribute(
       "href",
-      "/dashboard"
+      "/dashboard",
     );
 
     expect(screen.getByText("Budget")).toBeInTheDocument();
     expect(screen.getByText("Budget").closest("a")).toHaveAttribute(
       "href",
-      "/budget"
+      "/budget",
     );
 
     expect(screen.getByText("History")).toBeInTheDocument();
     expect(screen.getByText("History").closest("a")).toHaveAttribute(
       "href",
-      "/transactions"
+      "/transactions",
     );
 
     // Hidden on mobile by default, but should be in the document structure
     expect(screen.getByText("About")).toBeInTheDocument();
     expect(screen.getByText("About").closest("a")).toHaveAttribute(
       "href",
-      "/about"
+      "/about",
     );
   });
 
@@ -186,6 +219,93 @@ describe("Navbar Component", () => {
 
     await waitFor(() => {
       expect(screen.getByTestId("mode-toggle")).toBeInTheDocument();
+    });
+  });
+
+  test("renders center add transaction button", async () => {
+    render(<Navbar />);
+
+    await waitFor(() => {
+      expect(
+        screen.getByRole("button", { name: "Add Transaction" }),
+      ).toBeInTheDocument();
+    });
+  });
+
+  test("opens add transaction modal when plus is clicked", async () => {
+    render(<Navbar />);
+
+    await waitFor(() => {
+      expect(
+        screen.getByRole("button", { name: "Add Transaction" }),
+      ).toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: "Add Transaction" }));
+
+    expect(
+      screen.getByRole("heading", { name: "Add Transaction" }),
+    ).toBeInTheDocument();
+  });
+
+  test("posts new transaction when modal form is submitted", async () => {
+    const fetchMock = global.fetch as jest.Mock;
+    fetchMock.mockImplementation((url: string, init?: RequestInit) => {
+      if (url === "/api/user") {
+        return Promise.resolve({
+          ok: true,
+          json: () =>
+            Promise.resolve({
+              id: "user-123",
+              name: "Test User",
+              email: "test@example.com",
+            }),
+        });
+      }
+      if (url === "/api/transactions" && init?.method === "POST") {
+        return Promise.resolve({
+          ok: true,
+          json: () =>
+            Promise.resolve({
+              id: "tx-1",
+              description: "Coffee",
+              amount: 15000,
+              type: "expense",
+            }),
+        });
+      }
+      return Promise.resolve({ ok: true, json: () => Promise.resolve({}) });
+    });
+
+    render(<Navbar />);
+
+    await waitFor(() => {
+      expect(
+        screen.getByRole("button", { name: "Add Transaction" }),
+      ).toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: "Add Transaction" }));
+
+    fireEvent.change(screen.getByRole("textbox"), {
+      target: { value: "Coffee" },
+    });
+
+    const amountInput = document.querySelector(
+      'input[type="number"]',
+    ) as HTMLInputElement;
+    fireEvent.change(amountInput, { target: { value: "15000" } });
+
+    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+
+    await waitFor(() => {
+      expect(fetchMock).toHaveBeenCalledWith(
+        "/api/transactions",
+        expect.objectContaining({
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+        }),
+      );
     });
   });
 });
