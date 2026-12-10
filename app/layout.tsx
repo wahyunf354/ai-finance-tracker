@@ -55,7 +55,7 @@ export default function RootLayout({
             <div className="mx-auto max-w-md md:max-w-2xl h-screen relative flex flex-col">
               <Header />
               <Navbar />
-              <main className="flex-1 p-4 pt-24 pb-24 md:pb-4 md:pt-24 scroll-smooth">
+              <main className="flex-1 p-4 pt-24 pb-28 md:pb-4 md:pt-24 scroll-smooth">
                 {children}
               </main>
             </div>

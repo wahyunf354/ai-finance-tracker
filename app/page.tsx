@@ -161,8 +161,8 @@ export default function ChatPage() {
           prev.map((m) =>
             m.id === newMessage.id
               ? { ...m, content: `🎤 "${data.transcribedText}"` }
-              : m
-          )
+              : m,
+          ),
         );
       }
 
@@ -208,7 +208,7 @@ export default function ChatPage() {
                   transition={{ duration: 0.2 }}
                   className={cn(
                     "flex w-full gap-3",
-                    message.role === "user" ? "flex-row-reverse" : "flex-row"
+                    message.role === "user" ? "flex-row-reverse" : "flex-row",
                   )}
                 >
                   <Avatar className="h-8 w-8 border border-border shrink-0">
@@ -217,7 +217,7 @@ export default function ChatPage() {
                         "text-xs font-bold",
                         message.role === "assistant"
                           ? "bg-primary text-primary-foreground"
-                          : "bg-muted text-muted-foreground"
+                          : "bg-muted text-muted-foreground",
                       )}
                     >
                       {message.role === "assistant" ? <Bot size={16} /> : "ME"}
@@ -229,7 +229,7 @@ export default function ChatPage() {
                       "max-w-[80%] rounded-2xl px-4 py-3 text-sm shadow-sm",
                       message.role === "user"
                         ? "bg-primary text-primary-foreground rounded-tr-sm"
-                        : "bg-muted text-muted-foreground rounded-tl-sm"
+                        : "bg-muted text-muted-foreground rounded-tl-sm",
                     )}
                   >
                     <p className="leading-relaxed">{message.content}</p>
@@ -238,7 +238,7 @@ export default function ChatPage() {
                         "text-[10px] opacity-50 mt-1",
                         message.role === "user"
                           ? "text-primary-foreground/70 text-right"
-                          : "text-muted-foreground/70"
+                          : "text-muted-foreground/70",
                       )}
                     >
                       {message.timestamp.toLocaleTimeString([], {
@@ -323,7 +323,7 @@ export default function ChatPage() {
                 size="icon"
                 className={cn(
                   "rounded-full h-10 w-10 shrink-0 transition-all duration-200",
-                  isRecording && "animate-pulse"
+                  isRecording && "animate-pulse",
                 )}
               >
                 {isRecording ? (
