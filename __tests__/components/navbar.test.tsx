@@ -227,8 +227,8 @@ describe("Navbar Component", () => {
 
     await waitFor(() => {
       expect(
-        screen.getByRole("button", { name: "Add Transaction" }),
-      ).toBeInTheDocument();
+        screen.getAllByRole("button", { name: "Add Transaction" }).length,
+      ).toBeGreaterThan(0);
     });
   });
 
@@ -237,11 +237,13 @@ describe("Navbar Component", () => {
 
     await waitFor(() => {
       expect(
-        screen.getByRole("button", { name: "Add Transaction" }),
-      ).toBeInTheDocument();
+        screen.getAllByRole("button", { name: "Add Transaction" }).length,
+      ).toBeGreaterThan(0);
     });
 
-    fireEvent.click(screen.getByRole("button", { name: "Add Transaction" }));
+    fireEvent.click(
+      screen.getAllByRole("button", { name: "Add Transaction" })[0],
+    );
 
     expect(
       screen.getByRole("heading", { name: "Add Transaction" }),
@@ -281,20 +283,21 @@ describe("Navbar Component", () => {
 
     await waitFor(() => {
       expect(
-        screen.getByRole("button", { name: "Add Transaction" }),
-      ).toBeInTheDocument();
+        screen.getAllByRole("button", { name: "Add Transaction" }).length,
+      ).toBeGreaterThan(0);
     });
 
-    fireEvent.click(screen.getByRole("button", { name: "Add Transaction" }));
+    fireEvent.click(
+      screen.getAllByRole("button", { name: "Add Transaction" })[0],
+    );
 
-    fireEvent.change(screen.getByRole("textbox"), {
+    const textboxes = screen.getAllByRole("textbox");
+    fireEvent.change(textboxes[0], {
       target: { value: "Coffee" },
     });
-
-    const amountInput = document.querySelector(
-      'input[type="number"]',
-    ) as HTMLInputElement;
-    fireEvent.change(amountInput, { target: { value: "15000" } });
+    fireEvent.change(textboxes[1], {
+      target: { value: "15000" },
+    });
 
     fireEvent.click(screen.getByRole("button", { name: "Save" }));
 

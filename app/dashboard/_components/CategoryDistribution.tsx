@@ -76,7 +76,7 @@ export function CategoryDistribution({
               {categoryData.map((item, index) => {
                 const total = categoryData.reduce(
                   (acc, curr) => acc + curr.value,
-                  0
+                  0,
                 );
                 const percentage = ((item.value / total) * 100).toFixed(1);
 

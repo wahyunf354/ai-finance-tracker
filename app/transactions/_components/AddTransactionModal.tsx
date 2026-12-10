@@ -13,6 +13,17 @@ export type NewTransactionForm = {
   type: "income" | "expense";
 };
 
+function formatAmountDisplay(value: number | ""): string {
+  if (value === "" || value === null || value === undefined) return "";
+  return new Intl.NumberFormat("id-ID").format(value);
+}
+
+function parseAmountInput(raw: string): number | "" {
+  const digits = raw.replace(/\D/g, "");
+  if (!digits) return "";
+  return Number(digits);
+}
+
 interface AddTransactionModalProps {
   isOpen: boolean;
   form: NewTransactionForm;
@@ -79,15 +90,15 @@ export function AddTransactionModal({
                     {t.history.amount}
                   </label>
                   <Input
-                    type="number"
-                    min="1"
+                    type="text"
+                    inputMode="numeric"
                     required
-                    value={form.amount}
+                    placeholder="0"
+                    value={formatAmountDisplay(form.amount)}
                     onChange={(e) =>
                       onChange({
                         ...form,
-                        amount:
-                          e.target.value === "" ? "" : Number(e.target.value),
+                        amount: parseAmountInput(e.target.value),
                       })
                     }
                   />

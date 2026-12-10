@@ -139,11 +139,23 @@ export function TransactionAnalysis({
                   margin={{ top: 8, right: 8, left: -16, bottom: 0 }}
                 >
                   <defs>
-                    <linearGradient id="analysisExpense" x1="0" y1="0" x2="0" y2="1">
+                    <linearGradient
+                      id="analysisExpense"
+                      x1="0"
+                      y1="0"
+                      x2="0"
+                      y2="1"
+                    >
                       <stop offset="5%" stopColor="#ef4444" stopOpacity={0.4} />
                       <stop offset="95%" stopColor="#ef4444" stopOpacity={0} />
                     </linearGradient>
-                    <linearGradient id="analysisIncome" x1="0" y1="0" x2="0" y2="1">
+                    <linearGradient
+                      id="analysisIncome"
+                      x1="0"
+                      y1="0"
+                      x2="0"
+                      y2="1"
+                    >
                       <stop offset="5%" stopColor="#10b981" stopOpacity={0.4} />
                       <stop offset="95%" stopColor="#10b981" stopOpacity={0} />
                     </linearGradient>
